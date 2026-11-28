@@ -29,6 +29,7 @@ const copyLabels = {
   practicesText: 'Описание практик',
   keepsakeTitle: 'Название открытки в составе',
   keepsakeText: 'Описание открытки в составе',
+  calmClosing: 'Фраза перед заключительными кнопками',
   giftTitle: 'Заголовок подарка',
   giftLink: 'Подарочная ссылка',
   fullPriceLabel: 'Подпись полной стоимости',

@@ -131,9 +131,8 @@ export default function Calendar({settings}) {
     <header className="advent-intro advent-cover">
       <a className="advent-back advent-text-link" href="/">{copy.back}</a>
       <div className="advent-subtitle">
-        <img src={cover} alt=""/>
         <p>{subtitle}</p>
-        <a className="advent-secondary" href="/uyutny-dekabr/about">{copy.detailsLink}</a>
+        <a className="advent-text-link" href="/uyutny-dekabr/about">{copy.detailsLink}</a>
       </div>
     </header>
     <section id="advent-windows" aria-labelledby="advent-title">

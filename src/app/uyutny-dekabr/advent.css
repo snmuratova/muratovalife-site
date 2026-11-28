@@ -34,15 +34,22 @@
   border-radius: 20px;
   background: var(--color-warm-neutral);
 }
-.advent-subtitle img {
+.advent-subtitle::before {
+  content: "";
   position: absolute;
-  inset: 0;
+  left: 8px;
+  bottom: 4px;
   z-index: -1;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 22%;
-  opacity: .24;
+  width: clamp(150px, 29vw, 315px);
+  aspect-ratio: 2;
+  background: url("/images/advent-header.webp") center / contain no-repeat;
+  opacity: .22;
+  pointer-events: none;
+}
+.advent-subtitle .advent-text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 .advent-subtitle p {
   max-width: 24ch;
@@ -123,7 +130,18 @@
 .advent-mobile-hint { display:none; font-size:.88rem; color:#6d665e; }
 .advent-panel input[type=email] { display:block; width:100%; max-width:330px; padding:8px; margin:8px 0; }
 @media(max-width:712px) { .advent-mobile-hint { display:block; } }
-.advent-entry { text-align:center; margin:18px 0; }
+.advent-entry {
+  text-align: center;
+  margin: clamp(36px, 5vw, 56px) 0 18px;
+}
+.advent-entry .advent-button {
+  color: var(--pine);
+  background: var(--color-herb-light);
+  border-color: #cbd6c9;
+}
+.advent-entry .advent-button:hover {
+  background: #e0e9dd;
+}
 .advent-text-link { color:var(--pine); text-decoration:underline; text-underline-offset:4px; }
 .advent-about { max-width:760px; }
 .advent-about section { margin:34px auto; }
@@ -137,4 +155,51 @@
   width: min(100%, 320px);
   height: auto;
   margin: clamp(24px, 5vw, 52px) auto 0;
+}
+
+.advent-about .advent-cover { padding-bottom: 0; }
+.advent-about-cover { gap: 12px; padding: clamp(24px, 4vw, 40px) 16px; }
+.advent-about-cover h1 { margin: 0; }
+.advent-about-cover .advent-about-script {
+  max-width: none;
+  font-family: "Snell Roundhand", "Great Vibes", "Segoe Script", "URW Chancery L", cursive;
+  font-size: clamp(30px, 5vw, 46px);
+  color: #871b37;
+}
+.advent-about-cover .advent-about-lead {
+  max-width: 52ch;
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+}
+.advent-about-questions .advent-about-invitation {
+  margin-top: 28px;
+}
+.advent-about-questions h3 {
+  font-family: var(--font-heading);
+  font-size: var(--type-h3);
+  font-weight: 400;
+}
+
+.advent-about-gift h2 { color: #871b37; }
+.advent-about-gift .advent-button,
+.advent-about #advent-checkout .advent-button {
+  width: min(100%, 340px);
+  min-height: 52px;
+  border-radius: 12px;
+}
+.advent-about .advent-footer-art {
+  margin-top: clamp(56px, 8vw, 88px);
+}
+
+.advent-calm-closing {
+  margin: 36px 0;
+  padding: clamp(24px, 5vw, 44px);
+  border-radius: 16px;
+  background: var(--color-herb-light);
+  color: var(--pine);
+  font-family: var(--font-heading);
+  font-size: clamp(23px, 3vw, 32px);
+  line-height: 1.25;
+  text-align: center;
 }
