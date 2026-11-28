@@ -9,7 +9,14 @@ const filename = () => path.join(directory(), 'advent.json');
 export async function readAdvent() {
   try {
     const saved = JSON.parse(await fs.readFile(filename(), 'utf8'));
-    return {...adventDefaults, ...saved, copy: {...adventDefaults.copy, ...saved.copy}};
+    const settings = {...adventDefaults, ...saved, copy: {...adventDefaults.copy, ...saved.copy}};
+    if (settings.cover === adventDefaults.cover && Array.isArray(saved.days)) {
+      // Update the old default placement while preserving custom window positions.
+      settings.days = saved.days.map(day => day.day === 7 && day.x === 89 && day.y === 89.5
+        ? {...day, x: adventDefaults.days[6].x}
+        : day);
+    }
+    return settings;
   } catch (error) {
     if (error.code === 'ENOENT') return adventDefaults;
     throw error;

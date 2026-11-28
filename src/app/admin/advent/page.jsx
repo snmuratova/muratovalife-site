@@ -33,7 +33,7 @@ const copyLabels = {
   giftLink: 'Подарочная ссылка',
   fullPriceLabel: 'Подпись полной стоимости',
   backToCalendar: 'Ссылка обратно к календарю',
-  start:'Кнопка входа', freeNote:'Подпись под кнопкой', calendar:'Название области с окнами',
+  start:'Кнопка входа', calendarStart:'Кнопка под календарём', freeNote:'Подпись под кнопкой', calendar:'Название области с окнами',
   imageAlt:'Описание обложки', back:'Ссылка на главную', close:'Кнопка закрытия',
   date:'Дата окошка ({day})', opens:'Закрытое окно ({date})', dateTime:'Дата открытия ({date}, {time})',
   available:'Доступно', today:'Сегодня', future:'Будущее окошко', paid:'Платное окошко',

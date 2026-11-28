@@ -23,7 +23,7 @@ export default async function AdventAbout() {
       <h2>{copy.invitationTitle}</h2>
       <p>{copy.invitationText}</p>
       <p>{copy.fullPriceLabel} <strong>{price}</strong></p>
-      <a className="advent-text-link" href="#advent-checkout">{copy.buy}</a>
+      <a className="advent-button" href="#advent-checkout">{copy.buy}</a>
     </section>
     <section>
       <h2>{copy.calmTitle}</h2>
@@ -43,11 +43,12 @@ export default async function AdventAbout() {
     <section className="advent-about-invitation">
       <h2>{copy.giftTitle}</h2>
       <p>{copy.fullPriceLabel} <strong>{price}</strong></p>
-      <a className="advent-text-link" href="#advent-checkout">{copy.giftLink}</a>
+      <a className="advent-button" href="#advent-checkout">{copy.giftLink}</a>
     </section>
     <section id="advent-checkout" className="advent-about-invitation">
       <p>{copy.paymentUnavailable}</p>
-      <a className="advent-text-link" href="/uyutny-dekabr#advent-windows">{copy.start}</a>
+      <a className="advent-button" href="/uyutny-dekabr#advent-windows">{copy.start}</a>
     </section>
+    <img className="advent-footer-art" src="/images/advent-footer.webp" alt="" width={720} height={360} loading="lazy"/>
   </main>;
 }

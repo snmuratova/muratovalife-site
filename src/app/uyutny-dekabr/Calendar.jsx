@@ -128,30 +128,32 @@ export default function Calendar({settings}) {
   const canSeeOffer = days.some(day => day.day === freeDays && day.status === 'available');
   const canPostcard = days.some(day => day.day === postcardDay && day.status === 'available');
   return <main className="advent-page">
-    <header className="advent-intro">
-      <a href="/">{copy.back}</a>
-      <h1>{title}</h1>
-      <p>{subtitle}</p>
-      <a className="advent-text-link" href="/uyutny-dekabr/about">{copy.detailsLink}</a>
+    <header className="advent-intro advent-cover">
+      <a className="advent-back advent-text-link" href="/">{copy.back}</a>
+      <div className="advent-subtitle">
+        <img src={cover} alt=""/>
+        <p>{subtitle}</p>
+        <a className="advent-secondary" href="/uyutny-dekabr/about">{copy.detailsLink}</a>
+      </div>
     </header>
-    <section id="advent-windows" aria-label={copy.calendar}>
+    <section id="advent-windows" aria-labelledby="advent-title">
+      <h1 id="advent-title">{title}</h1>
       <p className="advent-mobile-hint">{copy.mobileHint}</p>
       <div className="advent-viewport" tabIndex={0}>
         <div className="advent-village">
           <img src={cover} alt={copy.imageAlt}/>
-          {days.map(day => <button key={day.day} type="button"
+          {days.map(day => <button key={day.day} id={'advent-day-' + day.day} type="button"
             className={'advent-window ' + day.status + (day.today ? ' today' : '') + (day.paid ? ' premium' : '')}
             style={{left: day.x + '%', top: day.y + '%'}}
-            aria-label={fill(copy.dayLabel, {date: dateLabel(day.day), status: (day.today ? copy.today + '. ' : '') + copy[day.status]})}
-            onClick={() => openDay(day)}>{day.day}</button>)}
+            aria-label={fill(copy.dayLabel, {date: dateLabel(day.day), status: (day.today ? copy.today + '. ' : '') + copy[day.status] + (day.paid && day.status === 'future' ? '. ' + copy.paid : '')})}
+            onClick={() => openDay(day)}><span>{day.day}</span></button>)}
         </div>
       </div>
       <div className="advent-entry">
-        <a className="advent-text-link" href="#advent-windows">{copy.start}</a>
+        <a className="advent-button" href="#advent-day-1">{copy.calendarStart}</a>
         <p className="advent-note">{copy.freeNote}</p>
       </div>
       {loadError && <button className="advent-retry" onClick={() => refresh()}>{copy.openError}</button>}
-      <p className="advent-legend">{copy.available} · {copy.today} · {copy.future}{freeDays < 24 && ' · ' + copy.paid}</p>
       <p role="status">{notice}</p>
     </section>
     <dialog ref={dialog} className="advent-dialog" onClose={() => {setSelection(null); setNotice('');}}>
@@ -170,6 +172,7 @@ export default function Calendar({settings}) {
         </> : <>
           <h2>{dateLabel(selection.day)}</h2>
           <p>{selection.status === 'future' ? fill(copy.opens, {date: dateOf(selection)}) : copy.paid}</p>
+          {selection.status === 'future' && selection.paid && <p>{copy.paid}</p>}
           {selection.status === 'paid' && canSeeOffer && <a className="advent-button" href="#advent-offer" onClick={() => dialog.current.close()}>{copy.offer}</a>}
         </>}
         <p role="status">{notice}</p>
@@ -200,5 +203,6 @@ export default function Calendar({settings}) {
         <p>{copy.paymentUnavailable} {copy.checkoutHint}</p>
       </>}
     </section>}
+    <img className="advent-footer-art" src="/images/advent-footer.webp" alt="" width={720} height={360} loading="lazy"/>
   </main>;
 }

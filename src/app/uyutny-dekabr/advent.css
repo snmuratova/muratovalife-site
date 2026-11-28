@@ -1,21 +1,109 @@
-.advent-page { --pine:#3e5041; --cream:#faf7f0; max-width: 920px; margin:auto; padding: 26px 16px 70px; color:#373432; }
-.advent-intro { text-align:center; padding:12px 0 24px; }
-.advent-page h1, .advent-page h2 { font-family:var(--font-forum),Georgia,serif; font-weight:400; line-height:1.05; margin: 16px 0; }
-.advent-page h1 { font-size:clamp(3rem,8vw,5.7rem); }
-.advent-page h2 { font-size:clamp(2rem,5vw,3.2rem); }
-.advent-intro p { margin:12px auto; }
-.advent-note,.advent-legend,.advent-date { color:#6d665e; font-size:.88rem; }
-.advent-button,.advent-secondary { display:inline-block; padding:11px 17px; border:1px solid var(--pine); border-radius:8px; background:var(--pine); color:white; text-decoration:none; font:inherit; cursor:pointer; }
-.advent-secondary { color:var(--pine); background:transparent; margin:8px; }
-.advent-viewport { overflow:auto; border-radius:12px; background:#e9e2d8; }
-.advent-village { position:relative; min-width:680px; width:100%; margin:0 auto; }
-.advent-village>img { width:100%; height:auto; display:block; }
-.advent-window { display:grid; place-content:center; position:absolute; transform:translate(-50%,-50%); width:27px; height:44px; border-radius:7px; border:1px solid #6d584d; background:#ece7ddf0; color:#322d26; font-weight:750; cursor:pointer; line-height:1; }
-.advent-window.future { background:#e5e5e0e8; color:#464844; }
-.advent-window.paid { background:#4c5b50; color:#fff; }
-.advent-window.today { background:#ffd48b; box-shadow:0 0 18px 6px #ffc67cbf; color:#472b18; border-color:#8b582e; }
-.advent-window:hover,.advent-window:focus-visible { outline:3px solid #432d23; outline-offset:2px; z-index:2; }
-.advent-legend { text-align:center; }
+.advent-page {
+  --pine: var(--color-evergreen-deep);
+  --cream: var(--color-surface);
+  max-width: 920px;
+  margin: auto;
+  padding: 24px 16px 70px;
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+.advent-intro { text-align: center; padding: 12px 0 24px; }
+.advent-page h1, .advent-page h2 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  margin: 16px 0;
+}
+.advent-page h1 { font-size: var(--type-h1); line-height: var(--leading-h1); }
+.advent-page h2 { font-size: var(--type-h2); line-height: var(--leading-h2); }
+.advent-intro p { margin: 12px auto; }
+.advent-cover { padding: 0 0 clamp(32px, 7vh, 72px); }
+.advent-back { display: block; width: fit-content; font-size: var(--type-meta); }
+#advent-title { margin: 0 0 24px; text-align: center; }
+.advent-subtitle {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: clamp(130px, 30vh, 280px);
+  margin: clamp(20px, 4vh, 40px) auto 22px;
+  padding: 24px 16px;
+  border-radius: 20px;
+  background: var(--color-warm-neutral);
+}
+.advent-subtitle img {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  opacity: .24;
+}
+.advent-subtitle p {
+  max-width: 24ch;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(24px, 4vw, 38px);
+  line-height: 1.18;
+}
+.advent-note, .advent-date { color: var(--color-text-secondary); font-size: var(--type-meta); }
+.advent-button, .advent-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 10px 24px;
+  border: 1px solid var(--pine);
+  border-radius: 999px;
+  background: var(--pine);
+  color: var(--color-button-text);
+  text-align: center;
+  font: inherit;
+  cursor: pointer;
+}
+.advent-button:hover { background: var(--color-evergreen); }
+.advent-secondary { color: var(--pine); background: var(--color-herb-light); }
+.advent-secondary:hover { background: var(--color-sand); }
+#advent-windows { max-width: 740px; margin-inline: auto; }
+.advent-viewport { overflow-x: auto; border-radius: 16px; background: var(--color-warm-neutral); }
+.advent-village { position: relative; min-width: 680px; width: 100%; margin: 0 auto; }
+.advent-village > img { width: 100%; height: auto; display: block; }
+.advent-window {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #39281c;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 0 5px #fff2cd, 0 0 2px #fff8e8, 0 0 2px #fff8e8;
+  cursor: pointer;
+  scroll-margin-block: 28px;
+}
+.advent-window.future { color: #514c45; font-weight: 650; }
+.advent-window.paid, .advent-window.future.premium { color: #604034; }
+.advent-window.today {
+  background: radial-gradient(ellipse, #ffe0a5e6, #ffc06a00 72%);
+  color: #382312;
+}
+.advent-window:hover, .advent-window:focus-visible, .advent-window:target {
+  outline: 2px solid #543725;
+  outline-offset: 1px;
+  z-index: 2;
+}
 .advent-page section { scroll-margin-top:14px; }
 .advent-dialog,.advent-panel { background:var(--cream); border:1px solid #d9d0bf; border-radius:14px; padding:clamp(16px,4vw,34px); color:inherit; }
 .advent-dialog { position:fixed; margin:auto; width:min(550px,calc(100% - 28px)); max-height:calc(100dvh - 32px); overflow:auto; }
@@ -32,13 +120,9 @@
 .advent-panel textarea { display:block; width:100%; min-height:90px; border:1px solid #b6ac9b; padding:8px; margin:8px 0; resize:vertical; font:inherit; }
 .advent-saved { list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px; }
 .advent-saved img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; border-radius:6px; }
-@media(max-width:720px) {
-  .advent-viewport { max-height:76svh; }
-}
 .advent-mobile-hint { display:none; font-size:.88rem; color:#6d665e; }
-.advent-window.future.premium { border-style:dashed; }
 .advent-panel input[type=email] { display:block; width:100%; max-width:330px; padding:8px; margin:8px 0; }
-@media(max-width:720px) { .advent-mobile-hint { display:block; } }
+@media(max-width:712px) { .advent-mobile-hint { display:block; } }
 .advent-entry { text-align:center; margin:18px 0; }
 .advent-text-link { color:var(--pine); text-decoration:underline; text-underline-offset:4px; }
 .advent-about { max-width:760px; }
@@ -47,3 +131,10 @@
 .advent-about li { margin:9px 0; }
 .advent-about dt { font-weight:700; }
 .advent-about dd { margin:5px 0 15px; }
+
+.advent-footer-art {
+  display: block;
+  width: min(100%, 320px);
+  height: auto;
+  margin: clamp(24px, 5vw, 52px) auto 0;
+}
