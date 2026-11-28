@@ -137,7 +137,7 @@
   margin: clamp(64px, 8vw, 96px) 0 0;
 }
 .advent-entry .advent-button {
-  width: min(100%, 540px);
+  width:(100%);
   min-height: 52px;
   border-radius: 12px;
   color: var(--color-text);
