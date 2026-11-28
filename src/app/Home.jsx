@@ -55,7 +55,7 @@ function ArrowButton({ label, href, external = false }) {
   return <button className="arrow-button" type="button" aria-label={label}><Icon name="arrow" /></button>;
 }
 
-export default function Home({ cards, featuredArticles = [] }) {
+export default function Home({ cards, featuredArticles = [], adventMenu }) {
   const learningCards = cards.filter(c => c.group === "learning");
   const qualityCards = cards.filter(c => c.group === "quality");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -80,6 +80,7 @@ export default function Home({ cards, featuredArticles = [] }) {
       <header className="site-header">
         <a className="brand" href="#top">MuratovaLife</a>
         <nav id="site-navigation" className={`desktop-nav${menuOpen ? " is-open" : ""}`} aria-label="Основная навигация" onClick={(event) => { if (event.target.closest("a")) setMenuOpen(false); }}>
+          {adventMenu && <a className="advent-menu-link" href="/uyutny-dekabr">{adventMenu}</a>}
           <a href="#top">Главная</a>
           <a href="/catalog">Продукты</a>
           <a href="/blog">Блог</a>

@@ -1,0 +1,37 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {randomUUID} from 'node:crypto';
+import {adventDefaults} from './advent-defaults';
+
+const directory = () => process.env.CMS_DATA_DIR || '/app/data';
+const filename = () => path.join(directory(), 'advent.json');
+
+export async function readAdvent() {
+  try {
+    const saved = JSON.parse(await fs.readFile(filename(), 'utf8'));
+    return {...adventDefaults, ...saved, copy: {...adventDefaults.copy, ...saved.copy}};
+  } catch (error) {
+    if (error.code === 'ENOENT') return adventDefaults;
+    throw error;
+  }
+}
+
+export async function saveAdvent(settings) {
+  await fs.mkdir(directory(), {recursive: true});
+  const temp = path.join(directory(), randomUUID() + '.tmp');
+  try {
+    await fs.writeFile(temp, JSON.stringify(settings), {mode: 0o600});
+    await fs.rename(temp, filename());
+  } finally {
+    await fs.rm(temp, {force: true});
+  }
+}
+
+export function openingTime(day) {
+  return Date.parse(day.opensAt + ':00+03:00');
+}
+
+export function dayStatus(day, settings, now = Date.now(), hasPurchase = false) {
+  if (openingTime(day) > now) return 'future';
+  return day.day <= settings.freeDays || hasPurchase ? 'available' : 'paid';
+}

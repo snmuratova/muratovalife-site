@@ -23,7 +23,7 @@ export default async function Page() {
         <a className="catalog-free-item" href="/practice/priorities"><h3>Матрица Эйзенхауэра</h3><p>Практика расстановки приоритетов для учёбы, работы и повседневных задач.</p><span aria-hidden="true">→</span></a>
         {displayTypography(extras.map(c=><a className="catalog-free-item" key={c.id} href={c.href || `/material/${c.id}`}><h3>{displayTypography(c.title)}</h3><p>{displayTypography(c.text)}</p><span aria-hidden="true">→</span></a>))}
       </div>
-      <a className="home-all-link" href="/topics/career">Все профориентационные опросники →</a>
+      <a className="home-all-link" href="/topics/career">Все профориентационные опросники →</a><p><a href="/test/memory">Тест на зрительную память</a> · <a href="/test/attention">Тест на внимание</a></p>
     </section>
   </main>;
 }
