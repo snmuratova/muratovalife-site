@@ -80,22 +80,22 @@
 .advent-secondary { color: var(--pine); background: var(--color-herb-light); }
 .advent-secondary:hover { background: var(--color-sand); }
 #advent-windows { max-width: 740px; margin-inline: auto; }
-.advent-viewport { overflow-x: auto; border-radius: 16px; background: var(--color-warm-neutral); }
-.advent-village { position: relative; min-width: 680px; width: 100%; margin: 0 auto; }
+.advent-viewport { overflow: hidden; border-radius: 16px; background: var(--color-warm-neutral); }
+.advent-village { position: relative; container-type: inline-size; width: 100%; margin: 0 auto; }
 .advent-village > img { width: 100%; height: auto; display: block; }
 .advent-window {
   display: grid;
   place-items: center;
   position: absolute;
   transform: translate(-50%, -50%);
-  width: 28px;
-  height: 44px;
+  width: min(28px, 4cqw);
+  height: min(44px, 6cqw);
   padding: 0;
   border: 0;
   border-radius: 7px;
   background: transparent;
   color: #39281c;
-  font-size: 16px;
+  font-size: clamp(10px, 2.35cqw, 16px);
   font-weight: 800;
   line-height: 1;
   text-shadow: 0 0 5px #fff2cd, 0 0 2px #fff8e8, 0 0 2px #fff8e8;
@@ -131,18 +131,26 @@
 .advent-saved img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; border-radius:6px; }
 .advent-mobile-hint { display:none; font-size:.88rem; color:#6d665e; }
 .advent-panel input[type=email] { display:block; width:100%; max-width:330px; padding:8px; margin:8px 0; }
-@media(max-width:712px) { .advent-mobile-hint { display:block; } }
 .advent-entry {
   text-align: center;
-  margin: clamp(36px, 5vw, 56px) 0 18px;
+  margin: clamp(64px, 8vw, 96px) 0 0;
 }
 .advent-entry .advent-button {
-  color: var(--pine);
-  background: var(--color-herb-light);
-  border-color: #cbd6c9;
+  width: min(100%, 540px);
+  min-height: 52px;
+  border-radius: 12px;
+  color: var(--color-text);
+  background: #efe3d3;
+  border-color: #d8c5ad;
 }
 .advent-entry .advent-button:hover {
-  background: #e0e9dd;
+  background: #e8d8c2;
+}
+.advent-entry .advent-note {
+  margin: clamp(20px, 3vw, 28px) 0 0;
+}
+#advent-windows ~ .advent-footer-art {
+  margin-top: clamp(72px, 9vw, 108px);
 }
 .advent-text-link { color:var(--pine); text-decoration:underline; text-underline-offset:4px; }
 .advent-about > section { max-width: 728px; margin: 34px auto; }
