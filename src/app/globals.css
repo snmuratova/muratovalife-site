@@ -803,3 +803,10 @@ h3 { line-height: var(--leading-h3); }
  .home-action { font-size:18px; line-height:24px; min-height:56px; }
  .editorial-copy,.content-block p,.content-block li { font-size:16px; line-height:28px; }
 }
+
+.desktop-nav .advent-menu-link {
+  font-family: var(--font-forum), Georgia, serif;
+  font-size: 1.19em;
+  color: #465747;
+  white-space: nowrap;
+}
