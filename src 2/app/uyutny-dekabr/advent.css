@@ -1,0 +1,228 @@
+.advent-page {
+  --pine: var(--color-evergreen-deep);
+  --cream: var(--color-surface);
+  max-width: 920px;
+  margin: auto;
+  padding: 24px 16px 70px;
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+.advent-intro { text-align: center; padding: 12px 0 24px; }
+.advent-page h1, .advent-page h2 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  margin: 16px 0;
+}
+.advent-page h1 { font-size: var(--type-h1); line-height: var(--leading-h1); }
+.advent-page h2 { font-size: var(--type-h2); line-height: var(--leading-h2); }
+.advent-intro p { margin: 12px auto; }
+.advent-cover { padding: 0 0 clamp(32px, 7vh, 72px); }
+.advent-back { display: block; width: fit-content; font-size: var(--type-meta); }
+#advent-title { margin: 0 0 24px; text-align: center; }
+.advent-subtitle, .advent-calm-closing {
+  border-radius: 20px;
+  background: var(--color-warm-neutral);
+}
+.advent-subtitle {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: clamp(130px, 30vh, 280px);
+  margin: clamp(20px, 4vh, 40px) auto 22px;
+  padding: 24px 16px;
+}
+.advent-subtitle::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  bottom: 4px;
+  z-index: -1;
+  width: clamp(150px, 29vw, 315px);
+  aspect-ratio: 2;
+  background: url("/images/advent-header.webp") center / contain no-repeat;
+  opacity: .22;
+  pointer-events: none;
+}
+.advent-subtitle .advent-text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.advent-subtitle p {
+  max-width: 24ch;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(24px, 4vw, 38px);
+  line-height: 1.18;
+}
+.advent-note, .advent-date { color: var(--color-text-secondary); font-size: var(--type-meta); }
+.advent-button, .advent-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 10px 24px;
+  border: 1px solid var(--pine);
+  border-radius: 999px;
+  background: var(--pine);
+  color: var(--color-button-text);
+  text-align: center;
+  font: inherit;
+  cursor: pointer;
+}
+.advent-button:hover { background: var(--color-evergreen); }
+.advent-secondary { color: var(--pine); background: var(--color-herb-light); }
+.advent-secondary:hover { background: var(--color-sand); }
+#advent-windows { max-width: 740px; margin-inline: auto; }
+.advent-viewport { overflow-x: auto; border-radius: 16px; background: var(--color-warm-neutral); }
+.advent-village { position: relative; min-width: 680px; width: 100%; margin: 0 auto; }
+.advent-village > img { width: 100%; height: auto; display: block; }
+.advent-window {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #39281c;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 0 5px #fff2cd, 0 0 2px #fff8e8, 0 0 2px #fff8e8;
+  cursor: pointer;
+  scroll-margin-block: 28px;
+}
+.advent-window.future { color: #514c45; font-weight: 650; }
+.advent-window.paid, .advent-window.future.premium { color: #604034; }
+.advent-window.today {
+  background: radial-gradient(ellipse, #ffe0a5e6, #ffc06a00 72%);
+  color: #382312;
+}
+.advent-window:hover, .advent-window:focus-visible, .advent-window:target {
+  outline: 2px solid #543725;
+  outline-offset: 1px;
+  z-index: 2;
+}
+.advent-page section { scroll-margin-top:14px; }
+.advent-dialog,.advent-panel { background:var(--cream); border:1px solid #d9d0bf; border-radius:14px; padding:clamp(16px,4vw,34px); color:inherit; }
+.advent-dialog { position:fixed; margin:auto; width:min(550px,calc(100% - 28px)); max-height:calc(100dvh - 32px); overflow:auto; }
+.advent-dialog::backdrop { background:#201b17a8; }
+.advent-close,.advent-retry { cursor:pointer; padding:6px 12px; font:inherit; }
+.advent-close { float:right; }
+.advent-day-image { width:100%; max-height:255px; object-fit:cover; object-position:center; border-radius:7px; }
+.advent-body { white-space:pre-wrap; }
+.advent-dialog audio { width:100%; margin:10px 0; }
+.advent-dialog fieldset { margin:10px 0; padding:10px; }
+.advent-dialog fieldset label { display:block; margin:6px 0; }
+.advent-panel { margin:28px auto; max-width:650px; }
+.advent-panel label { display:block; }
+.advent-panel textarea { display:block; width:100%; min-height:90px; border:1px solid #b6ac9b; padding:8px; margin:8px 0; resize:vertical; font:inherit; }
+.advent-saved { list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px; }
+.advent-saved img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; border-radius:6px; }
+.advent-mobile-hint { display:none; font-size:.88rem; color:#6d665e; }
+.advent-panel input[type=email] { display:block; width:100%; max-width:330px; padding:8px; margin:8px 0; }
+@media(max-width:712px) { .advent-mobile-hint { display:block; } }
+.advent-entry {
+  text-align: center;
+  margin: clamp(64px, 8vw, 96px) 0 0;
+}
+.advent-entry .advent-button {
+  width: min(100%, 540px);
+  min-height: 52px;
+  border-radius: 12px;
+  color: var(--color-text);
+  background: #efe3d3;
+  border-color: #d8c5ad;
+}
+.advent-entry .advent-button:hover {
+  background: #e8d8c2;
+}
+.advent-entry .advent-note {
+  margin: clamp(20px, 3vw, 28px) 0 0;
+}
+#advent-windows ~ .advent-footer-art {
+  margin-top: clamp(72px, 9vw, 108px);
+}
+.advent-text-link { color:var(--pine); text-decoration:underline; text-underline-offset:4px; }
+.advent-about > section { max-width: 728px; margin: 34px auto; }
+.advent-about-invitation { text-align:center; }
+.advent-about li { margin:9px 0; }
+.advent-about dt { font-weight:700; }
+.advent-about dd { margin:5px 0 15px; }
+
+.advent-footer-art {
+  display: block;
+  width: min(100%, 320px);
+  height: auto;
+  margin: clamp(24px, 5vw, 52px) auto 0;
+}
+
+.advent-about .advent-cover { padding-bottom: 0; }
+.advent-about-cover { gap: 12px; padding: clamp(24px, 4vw, 40px) 16px; }
+.advent-about-cover h1 { margin: 0; }
+.advent-about-cover .advent-about-script {
+  max-width: none;
+  font-family: "Snell Roundhand", "Great Vibes", "Segoe Script", "URW Chancery L", cursive;
+  font-size: clamp(30px, 5vw, 46px);
+  color: #871b37;
+}
+.advent-about-cover .advent-about-lead {
+  max-width: 52ch;
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+}
+.advent-about-questions .advent-about-invitation {
+  margin-top: 28px;
+}
+.advent-about-questions h3 {
+  font-family: var(--font-heading);
+  font-size: var(--type-h3);
+  font-weight: 400;
+}
+
+.advent-about-gift h2 { color: #871b37; }
+.advent-about-gift .advent-button,
+.advent-about #advent-checkout .advent-button {
+  width: min(100%, 340px);
+  min-height: 52px;
+  border-radius: 12px;
+}
+.advent-about .advent-footer-art {
+  margin-top: clamp(56px, 8vw, 88px);
+}
+
+.advent-includes > div + div { margin-top: 22px; }
+.advent-includes dt {
+  font: 400 var(--type-h3) / 1.2 var(--font-heading);
+  color: var(--pine);
+}
+.advent-includes dd { margin: 6px 0 0; }
+
+.advent-calm-closing {
+  margin: 36px 0;
+  padding: clamp(26px, 6vw, 56px) max(clamp(20px, 5vw, 44px), calc((100% - 650px) / 2));
+  background: var(--color-sand);
+  text-align: left;
+}
+.advent-calm-closing h2 { margin: 0 0 18px; }
+.advent-calm-closing p {
+  margin: 0;
+  white-space: pre-line;
+  font: 400 var(--text-body) / 1.65 var(--font-body);
+}
+.advent-letter-signature {
+  margin-top: 22px;
+  font: 400 clamp(27px, 4vw, 38px) / 1.35 "Great Vibes", "Snell Roundhand", "Segoe Script", cursive;
+  color: #871b37;
+}
