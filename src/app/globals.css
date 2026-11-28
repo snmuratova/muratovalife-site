@@ -804,9 +804,36 @@ h3 { line-height: var(--leading-h3); }
  .editorial-copy,.content-block p,.content-block li { font-size:16px; line-height:28px; }
 }
 
+@font-face {
+  font-family: "Great Vibes";
+  src: url("/fonts/great-vibes.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 .desktop-nav .advent-menu-link {
-  font-family: var(--font-forum), Georgia, serif;
-  font-size: 1.19em;
-  color: #465747;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: "Great Vibes", var(--font-forum), Georgia, serif;
+  font-size: 25px;
+  line-height: 1.2;
+  color: #871b37;
   white-space: nowrap;
+}
+
+.desktop-nav .advent-menu-link:hover {
+  color: #611226;
+}
+
+.desktop-nav .advent-menu-link::before {
+  content: "";
+  flex: 0 0 24px;
+  height: 28px;
+  background: url("/images/advent-sprig.svg") center / contain no-repeat;
+}
+
+.desktop-nav.is-open > .advent-menu-link {
+  display: flex;
 }
