@@ -19,6 +19,10 @@
 .advent-cover { padding: 0 0 clamp(32px, 7vh, 72px); }
 .advent-back { display: block; width: fit-content; font-size: var(--type-meta); }
 #advent-title { margin: 0 0 24px; text-align: center; }
+.advent-subtitle, .advent-calm-closing {
+  border-radius: 20px;
+  background: var(--color-warm-neutral);
+}
 .advent-subtitle {
   position: relative;
   isolation: isolate;
@@ -31,8 +35,6 @@
   min-height: clamp(130px, 30vh, 280px);
   margin: clamp(20px, 4vh, 40px) auto 22px;
   padding: 24px 16px;
-  border-radius: 20px;
-  background: var(--color-warm-neutral);
 }
 .advent-subtitle::before {
   content: "";
@@ -143,8 +145,7 @@
   background: #e0e9dd;
 }
 .advent-text-link { color:var(--pine); text-decoration:underline; text-underline-offset:4px; }
-.advent-about { max-width:760px; }
-.advent-about section { margin:34px auto; }
+.advent-about > section { max-width: 728px; margin: 34px auto; }
 .advent-about-invitation { text-align:center; }
 .advent-about li { margin:9px 0; }
 .advent-about dt { font-weight:700; }
@@ -192,14 +193,27 @@
   margin-top: clamp(56px, 8vw, 88px);
 }
 
+.advent-includes > div + div { margin-top: 22px; }
+.advent-includes dt {
+  font: 400 var(--type-h3) / 1.2 var(--font-heading);
+  color: var(--pine);
+}
+.advent-includes dd { margin: 6px 0 0; }
+
 .advent-calm-closing {
   margin: 36px 0;
-  padding: clamp(24px, 5vw, 44px);
-  border-radius: 16px;
-  background: var(--color-herb-light);
-  color: var(--pine);
-  font-family: var(--font-heading);
-  font-size: clamp(23px, 3vw, 32px);
-  line-height: 1.25;
-  text-align: center;
+  padding: clamp(26px, 6vw, 56px) max(clamp(20px, 5vw, 44px), calc((100% - 650px) / 2));
+  background: var(--color-sand);
+  text-align: left;
+}
+.advent-calm-closing h2 { margin: 0 0 18px; }
+.advent-calm-closing p {
+  margin: 0;
+  white-space: pre-line;
+  font: 400 var(--text-body) / 1.65 var(--font-body);
+}
+.advent-letter-signature {
+  margin-top: 22px;
+  font: 400 clamp(27px, 4vw, 38px) / 1.35 "Great Vibes", "Snell Roundhand", "Segoe Script", cursive;
+  color: #871b37;
 }

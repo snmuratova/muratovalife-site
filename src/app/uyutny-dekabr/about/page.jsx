@@ -35,12 +35,16 @@ export default async function AdventAbout() {
     </section>
     <section>
       <h2>{copy.includesTitle}</h2>
-      <dl>
+      <dl className="advent-includes">
         {[[copy.guideTitle, copy.guideText], [copy.practicesTitle, copy.practicesText], [copy.keepsakeTitle, copy.keepsakeText]].map(([heading, text], i) =>
           <div key={i}><dt>{heading}</dt><dd>{text}</dd></div>)}
       </dl>
     </section>
-    {copy.calmClosing && <p className="advent-calm-closing">{copy.calmClosing}</p>}
+    {copy.calmClosing && <aside className="advent-calm-closing" aria-label={copy.letterTitle || undefined}>
+      {copy.letterTitle && <h2>{copy.letterTitle}</h2>}
+      <p>{copy.calmClosing}</p>
+      {copy.letterSignature && <footer className="advent-letter-signature">{copy.letterSignature}</footer>}
+    </aside>}
     <section className="advent-about-invitation advent-about-gift">
       <h2>{copy.giftTitle}</h2>
       <p>{copy.fullPriceLabel} <strong>{price}</strong></p>
