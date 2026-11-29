@@ -225,3 +225,14 @@
   font: 400 clamp(27px, 4vw, 38px) / 1.35 "Great Vibes", "Snell Roundhand", "Segoe Script", cursive;
   color: #871b37;
 }
+html:has(#advent-windows:target) {
+  scroll-behavior: auto;
+}
+
+.advent-page:has(> #advent-windows:target) > .advent-cover {
+  display: none;
+}
+
+#advent-windows:target {
+  scroll-margin-top: 24px;
+}
