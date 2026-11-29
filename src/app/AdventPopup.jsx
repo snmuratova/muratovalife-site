@@ -44,11 +44,11 @@ export default function AdventPopup({title, subtitle, freeNote, url}) {
         С 1 по 24 декабря каждый день открывается новое окошко с короткой практикой или зимним ритуалом.
         {freeNote && <span className={styles.note}>{freeNote}</span>}
       </p>
-      <a className={styles.cta} href="/uyutny-dekabr">Открыть календарь</a>
+      <a className={styles.cta} href="/uyutny-dekabr">Открыть Адвент-календарь</a>
       <img className={styles.art} src="/images/advent-footer.webp" width="720" height="360" alt=""/>
       <div className={styles.share}>
         <button type="button" onClick={copyLink}>Скопировать ссылку</button>
-        <a href={'https://t.me/share/url?' + telegram} target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href={'https://t.me/share/url?' + telegram} target="_blank" rel="noopener noreferrer">Поделиться через Telegram</a>
       </div>
       <div className={styles.shareHelp} role="status">
         {copyStatus === 'copied' && 'Ссылка скопирована.'}
