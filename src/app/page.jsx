@@ -24,5 +24,5 @@ function chooseFeatured(cards) {
 export default async function Page() {
   const [cards, advent] = await Promise.all([readCards(), readAdvent()]);
   const schema = {'@context':'https://schema.org','@type':'WebSite',name:'MuratovaLife',url:siteUrl,inLanguage:'ru',publisher:{'@type':'Person',name:'Светлана Муратова',jobTitle:'Психолог',url:siteUrl,image:siteUrl+'/images/svetlana-muratova.jpeg'}};
-  return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/><Home adventMenu={advent.visible ? advent.menu : null} cards={cards.filter(c=>c.visible)} featuredArticles={chooseFeatured(cards)}/>{advent.visible && <AdventPopup title={advent.title} subtitle={advent.subtitle} freeNote={advent.copy.freeNote} url={siteUrl + "/uyutny-dekabr"}/>}</>;
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/><Home adventMenu={advent.visible ? advent.menu : null} cards={cards.filter(c=>c.visible)} featuredArticles={chooseFeatured(cards)}/>{advent.visible && <AdventPopup title={advent.title} subtitle={advent.subtitle} freeNote={advent.copy.freeNote} detailsLink={advent.copy.detailsLink} url={siteUrl + "/uyutny-dekabr"}/>}</>;
 }

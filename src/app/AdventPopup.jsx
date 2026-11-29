@@ -6,7 +6,7 @@ import styles from './AdventPopup.module.css';
 const sessionKey = 'muratovalife-advent-popup-2026';
 const shareText = 'Новый адвент «Уютный декабрь» ❤️\nПереходите по ссылке, чтобы узнать, как прожить декабрь уютно и с удовольствием.';
 
-export default function AdventPopup({title, subtitle, freeNote, url}) {
+export default function AdventPopup({title, subtitle, freeNote, detailsLink, url}) {
   const dialog = useRef(null);
   const [copyStatus, setCopyStatus] = useState('');
   const telegram = new URLSearchParams({url, text: shareText});
@@ -44,7 +44,7 @@ export default function AdventPopup({title, subtitle, freeNote, url}) {
         С 1 по 24 декабря каждый день открывается новое окошко с короткой практикой или зимним ритуалом.
         {freeNote && <span className={styles.note}>{freeNote}</span>}
       </p>
-      <a className={styles.cta} href="/uyutny-dekabr">Открыть Адвент-календарь</a>
+      <a className={styles.cta} href="/uyutny-dekabr/about">{detailsLink}</a>
       <img className={styles.art} src="/images/advent-footer.webp" width="720" height="360" alt=""/>
       <div className={styles.share}>
         <button type="button" onClick={copyLink}>Скопировать ссылку</button>

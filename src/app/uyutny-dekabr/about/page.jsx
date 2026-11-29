@@ -1,6 +1,7 @@
 import {notFound} from 'next/navigation';
 import {readAdvent} from '../../../lib/advent-store';
 import '../advent.css';
+import './about.css';
 
 export const dynamic = 'force-dynamic';
 
@@ -9,22 +10,24 @@ export default async function AdventAbout() {
   if (!visible) notFound();
 
   return <main className="advent-page advent-about">
-    <header className="advent-intro advent-cover">
-      <a className="advent-back advent-text-link" href="/uyutny-dekabr">{copy.backToCalendar}</a>
-      <div className="advent-subtitle advent-about-cover">
-        <h1>{title}</h1>
-        <p className="advent-about-script">{copy.infoTitle}</p>
-        <p className="advent-about-lead">{copy.infoLead}</p>
-      </div>
-    </header>
-    <section className="advent-about-questions" aria-labelledby="advent-questions-title">
-      <h2 id="advent-questions-title">{copy.questionsTitle}</h2>
-      <ul>{[copy.questionRest, copy.questionSimplicity, copy.questionFun, copy.questionFamily].map((text, i) => <li key={i}>{text}</li>)}</ul>
-      <div className="advent-about-invitation">
-        <h3>{copy.invitationTitle}</h3>
-        <p>{copy.invitationText}</p>
-      </div>
-    </section>
+    <div className="advent-about-opening">
+      <header className="advent-intro advent-cover">
+        <div className="advent-subtitle advent-about-cover">
+          <h1>{title}</h1>
+          <p className="advent-about-script">{copy.infoTitle}</p>
+          <p className="advent-about-lead">{copy.infoLead}</p>
+          <a className="advent-secondary advent-about-open" href="/uyutny-dekabr#advent-windows">{copy.aboutCalendarLink}</a>
+        </div>
+      </header>
+      <section className="advent-about-questions" aria-labelledby="advent-questions-title">
+        <h2 id="advent-questions-title">{copy.questionsTitle}</h2>
+        <ul>{[copy.questionRest, copy.questionSimplicity, copy.questionFun, copy.questionFamily].map((text, i) => <li key={i}>{text}</li>)}</ul>
+        <div className="advent-about-invitation">
+          <h3>{copy.invitationTitle}</h3>
+        </div>
+      </section>
+    </div>
+    <p className="advent-about-transition">{copy.invitationText}</p>
     <section>
       <h2>{copy.calmTitle}</h2>
       <p>{copy.calmText}</p>
@@ -45,15 +48,17 @@ export default async function AdventAbout() {
       <p>{copy.calmClosing}</p>
       {copy.letterSignature && <footer className="advent-letter-signature">{copy.letterSignature}</footer>}
     </aside>}
-    <section className="advent-about-invitation advent-about-gift">
-      <h2>{copy.giftTitle}</h2>
-      <p>{copy.fullPriceLabel} <strong>{price}</strong></p>
-      <a className="advent-button" href="#advent-checkout">{copy.giftLink}</a>
-    </section>
-    <section id="advent-checkout" className="advent-about-invitation">
-      <p>{copy.paymentUnavailable}</p>
-      <a className="advent-button" href="/uyutny-dekabr#advent-windows">{copy.start}</a>
-    </section>
-    <img className="advent-footer-art" src="/images/advent-footer.webp" alt="" width={720} height={360} loading="lazy"/>
+    <div className="advent-about-ending">
+      <section className="advent-about-invitation advent-about-gift">
+        <h2>{copy.giftTitle}</h2>
+        <p>{copy.fullPriceLabel} <strong>{price}</strong></p>
+        <a className="advent-button" href="#advent-checkout">{copy.giftLink}</a>
+      </section>
+      <section id="advent-checkout" className="advent-about-invitation">
+        <p>{copy.paymentUnavailable}</p>
+        <a className="advent-button" href="/uyutny-dekabr#advent-windows">{copy.start}</a>
+      </section>
+      <img className="advent-footer-art" src="/images/advent-footer.webp" alt="" width={720} height={360} loading="lazy"/>
+    </div>
   </main>;
 }

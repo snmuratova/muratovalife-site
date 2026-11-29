@@ -72,6 +72,7 @@ export const adventDefaults = {
     giftLink: 'Да, хочу подарить уютный декабрь',
     fullPriceLabel: 'Полная стоимость',
     backToCalendar: 'К календарю',
+    aboutCalendarLink: 'Открыть адвент-календарь',
     start: 'Попробовать бесплатно', calendarStart: 'Попробовать бесплатно восстановление', freeNote: 'Первые три окошка доступны бесплатно',
     calendar: 'Окошки календаря', imageAlt: 'Заснеженная деревня с тёплым светом в окнах',
     back: 'На главную', close: 'Закрыть', date: '{day} декабря', opens: 'Откроется {date}',

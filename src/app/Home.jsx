@@ -80,7 +80,7 @@ export default function Home({ cards, featuredArticles = [], adventMenu }) {
       <header className="site-header">
         <a className="brand" href="#top">MuratovaLife</a>
         <nav id="site-navigation" className={`desktop-nav${menuOpen ? " is-open" : ""}`} aria-label="Основная навигация" onClick={(event) => { if (event.target.closest("a")) setMenuOpen(false); }}>
-          {adventMenu && <a className="advent-menu-link" href="/uyutny-dekabr">{adventMenu}</a>}
+          {adventMenu && <a className="advent-menu-link" href="/uyutny-dekabr/about">{adventMenu}</a>}
           <a href="#top">Главная</a>
           <a href="/catalog">Продукты</a>
           <a href="/blog">Блог</a>
