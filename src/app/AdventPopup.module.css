@@ -44,7 +44,7 @@
   color: inherit;
 }
 .cta:hover { background: #e8d8c2; }
-.art { display: block; width: min(150px, 46%); height: auto; margin: 10px auto 2px 0; }
+.art { display: block; width: min(240px, 62%); height: auto; margin: 10px auto 2px 0; }
 .share { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 8px; }
 .share > * {
   display: inline-flex;
