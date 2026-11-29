@@ -229,8 +229,8 @@ html:has(#advent-windows:target) {
   scroll-behavior: auto;
 }
 
-.advent-page:has(> #advent-windows:target) > .advent-cover {
-  display: none;
+.advent-calendar-back {
+  margin-bottom: 12px;
 }
 
 #advent-windows:target {

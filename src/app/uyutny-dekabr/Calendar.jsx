@@ -136,6 +136,7 @@ export default function Calendar({settings}) {
       </div>
     </header>
     <section id="advent-windows" aria-labelledby="advent-title">
+      <a className="advent-back advent-text-link advent-calendar-back" href="/">{copy.back}</a>
       <h1 id="advent-title">{title}</h1>
       <p className="advent-mobile-hint">{copy.mobileHint}</p>
       <div className="advent-viewport" tabIndex={0}>
