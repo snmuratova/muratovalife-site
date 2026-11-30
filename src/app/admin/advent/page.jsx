@@ -5,6 +5,7 @@ import {DayContent} from '../../uyutny-dekabr/Calendar';
 import '../../uyutny-dekabr/advent.css';
 
 const copyLabels = {
+  firstDayAudio: 'Подпись плеера первого окошка',
   detailsLink: 'Ссылка подробнее',
   infoTitle: 'Заголовок информации',
   infoLead: 'Вступление',
@@ -181,12 +182,18 @@ export default function AdventAdmin() {
         {Object.entries({title:'Название', body:'Полный текст', image:'Адрес иллюстрации', imageAlt:'Описание иллюстрации', audio:'Адрес аудио'}).map(([key,label]) =>
           <label key={key}>{label}<textarea rows={key === 'body' ? 5 : 1} value={day[key]} onChange={event => updateDay(day.day, {[key]:event.target.value})}/></label>)}
         <label>Загрузить иллюстрацию<input type="file" accept="image/png,image/jpeg" disabled={busy} onChange={event => upload(event.target.files[0], url => updateDay(day.day, {image:url}))}/></label>
-        <label>Загрузить аудио MP3<input type="file" accept="audio/mpeg,.mp3" disabled={busy} onChange={event => upload(event.target.files[0], url => updateDay(day.day, {audio:url}))}/></label>
+        <label>{day.audio ? 'Заменить аудио' : 'Загрузить аудио'} (MP3, M4A)
+          <input type="file" accept="audio/mpeg,audio/mp4,.mp3,.m4a" disabled={busy} onChange={event => {
+            const file = event.target.files[0];
+            event.target.value = '';
+            upload(file, url => updateDay(day.day, {audio:url}));
+          }}/>
+        </label>
         <label>Варианты выбора, по одному на строку<textarea value={day.options.join('\n')} onChange={event => updateDay(day.day, {options:event.target.value ? event.target.value.split('\n') : []})}/></label>
         {['x','y'].map(axis => <label key={axis}>Положение {axis.toUpperCase()}, %
           <input type="number" min="0" max="100" step=".1" value={day[axis]} onChange={event => updateDay(day.day, {[axis]:Number(event.target.value)})}/>
         </label>)}
-        <details><summary>Предпросмотр окошка</summary><div className="advent-page"><DayContent day={day} copy={settings.copy}/></div></details>
+        <details><summary>Предпросмотр окошка</summary><div className="advent-page"><DayContent day={day} copy={settings.copy} cover={settings.cover}/></div></details>
       </details>)}
       <button disabled={busy} onClick={() => request('PUT')}>Сохранить изменения</button>
       <button onClick={() => {setSettings(null); setPassword(''); setMessage('');}}>Выйти</button>

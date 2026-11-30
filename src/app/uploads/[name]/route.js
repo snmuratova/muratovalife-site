@@ -1,11 +1,11 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-const types = {pdf:'application/pdf', png:'image/png', jpg:'image/jpeg', mp3:'audio/mpeg'};
+const types = {pdf:'application/pdf', png:'image/png', jpg:'image/jpeg', mp3:'audio/mpeg', m4a:'audio/mp4'};
 
 export async function GET(request, {params}) {
   const {name} = await params;
-  if (!/^[a-f0-9-]{36}\.(pdf|png|jpg|mp3)$/.test(name)) return new Response(null, {status:404});
+  if (!/^[a-f0-9-]{36}\.(pdf|png|jpg|mp3|m4a)$/.test(name)) return new Response(null, {status:404});
   try {
     const bytes = await fs.readFile(path.join(process.env.CMS_DATA_DIR || '/app/data', 'uploads', name));
     const ext = name.split('.').pop();
@@ -15,7 +15,7 @@ export async function GET(request, {params}) {
       'Content-Disposition':ext === 'pdf' ? 'attachment' : 'inline',
       'Cache-Control':'public,max-age=86400',
     });
-    if (ext === 'mp3') {
+    if (ext === 'mp3' || ext === 'm4a') {
       headers.set('Accept-Ranges', 'bytes');
       const range = request.headers.get('range');
       if (range) {

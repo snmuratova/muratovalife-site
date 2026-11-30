@@ -10,12 +10,20 @@ export async function readAdvent() {
   try {
     const saved = JSON.parse(await fs.readFile(filename(), 'utf8'));
     const settings = {...adventDefaults, ...saved, copy: {...adventDefaults.copy, ...saved.copy}};
-    if (settings.cover === adventDefaults.cover && Array.isArray(saved.days)) {
-      // Update the old default placement while preserving custom window positions.
-      settings.days = saved.days.map(day => day.day === 7 && day.x === 89 && day.y === 89.5
-        ? {...day, x: adventDefaults.days[6].x}
-        : day);
+    if (Array.isArray(saved.days)) {
+      const firstDay = adventDefaults.days[0];
+      settings.days = saved.days.map(day => {
+        if (day.day === 1 && saved.firstDayEdition !== adventDefaults.firstDayEdition) {
+          return {...day, title: firstDay.title, body: firstDay.body};
+        }
+        // Update the old default placement while preserving custom window positions.
+        if (settings.cover === adventDefaults.cover && day.day === 7 && day.x === 89 && day.y === 89.5) {
+          return {...day, x: adventDefaults.days[6].x};
+        }
+        return day;
+      });
     }
+    settings.firstDayEdition = adventDefaults.firstDayEdition;
     return settings;
   } catch (error) {
     if (error.code === 'ENOENT') return adventDefaults;

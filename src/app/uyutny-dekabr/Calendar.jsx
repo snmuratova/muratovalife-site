@@ -8,8 +8,31 @@ const previewQuery = () => new URLSearchParams(window.location.search).has('prev
 const storageKey = () => baseStorageKey + previewQuery();
 const emptyPostcard = {items: {}, note: ''};
 
-export function DayContent({day, copy, onSave, saved}) {
+function FirstDayContent({day, copy, cover, onClose}) {
+  return <section className="advent-first-day" style={{'--advent-first-day-cover': 'url(' + JSON.stringify(cover) + ')'}}>
+    <header>
+      <p className="advent-date">{fill(copy.date, {day: day.day})}</p>
+      <h2>{day.title}</h2>
+    </header>
+    <div className="advent-first-day-intro">
+      <h3>Добро пожаловать в «Уютный декабрь»!</h3>
+      <p className="advent-body">{day.body}</p>
+    </div>
+    {day.audio && <div className="advent-first-day-player">
+      <p>{copy.firstDayAudio}</p>
+      <audio key={day.audio} controls preload="none" src={day.audio} aria-label={copy.firstDayAudio}/>
+    </div>}
+    <p className="advent-first-day-quote">
+      <span>Я не буду думать об этом сегодня.</span>
+      <span>Я подумаю об этом завтра.</span>
+    </p>
+    {onClose && <button type="button" className="advent-button" onClick={onClose}>К окошкам</button>}
+  </section>;
+}
+
+export function DayContent({day, copy, cover, onClose, onSave, saved}) {
   const [choice, setChoice] = useState('');
+  if (day.day === 1) return <FirstDayContent day={day} copy={copy} cover={cover} onClose={onClose}/>;
   return <>
     <p className="advent-date">{fill(copy.date, {day: day.day})}</p>
     <h2>{day.title}</h2>
@@ -125,6 +148,7 @@ export default function Calendar({settings}) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
+  const isFirstDayOpen = selection?.day === 1 && selection.status === 'available';
   const canSeeOffer = days.some(day => day.day === freeDays && day.status === 'available');
   const canPostcard = days.some(day => day.day === postcardDay && day.status === 'available');
   return <main className="advent-page">
@@ -156,11 +180,11 @@ export default function Calendar({settings}) {
       {loadError && <button className="advent-retry" onClick={() => refresh()}>{copy.openError}</button>}
       <p role="status">{notice}</p>
     </section>
-    <dialog ref={dialog} className="advent-dialog" onClose={() => {setSelection(null); setNotice('');}}>
+    <dialog ref={dialog} className={'advent-dialog' + (isFirstDayOpen ? ' advent-first-day-dialog' : '')} onClose={() => {setSelection(null); setNotice('');}}>
       {selection && <>
         <button type="button" className="advent-close" onClick={() => dialog.current.close()}>{copy.close}</button>
         {selection.status === 'available' ? <>
-          <DayContent key={selection.day} day={selection} copy={copy}
+          <DayContent key={selection.day} day={selection} copy={copy} cover={cover} onClose={() => dialog.current.close()}
             saved={Boolean(postcard.items[selection.day])}
             onSave={selection.day === postcardDay ? null : choice => persist({
               ...postcard, items: {...postcard.items, [selection.day]: {
