@@ -14,7 +14,18 @@ export async function bank(method, data) {
   if (!enabled()) throw Error('Disabled');
   const body = {...data, TerminalKey:process.env.TBANK_TERMINAL_KEY}; body.Token = token(body);
   const response = await fetch('https://securepay.tinkoff.ru/v2/'+method,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store',signal:AbortSignal.timeout(15000)});
-  const result = await response.json(); if (!response.ok || result.Success !== true) throw Error('Bank error'); return result;
+  const result = await response.json();
+
+if (!response.ok || result.Success !== true) {
+  console.error('TBANK ERROR', {
+    method,
+    httpStatus: response.status,
+    errorCode: result.ErrorCode
+  });
+  throw Error('Bank error');
+}
+
+return result;
 }
 export async function save(order) {await fs.mkdir(dir(),{recursive:true,mode:0o700}); const file=path.join(dir(),order.id+'.json');const tmp=file+'.'+randomBytes(8).toString('hex');await fs.writeFile(tmp,JSON.stringify(order),{mode:0o600});await fs.rename(tmp,file);}
 export async function read(id) {if (!/^[a-f0-9]{32}$/.test(id||'')) return null;try{return JSON.parse(await fs.readFile(path.join(dir(),id+'.json'),'utf8'));}catch(e){if(e.code==='ENOENT') return null;throw e;}}
