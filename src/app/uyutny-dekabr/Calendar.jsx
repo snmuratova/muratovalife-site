@@ -8,7 +8,7 @@ const previewQuery = () => new URLSearchParams(window.location.search).has('prev
 const storageKey = () => baseStorageKey + previewQuery();
 const emptyPostcard = {items: {}, note: ''};
 
-function FirstDayContent({day, copy, cover, onClose}) {
+function AudioDayContent({day, copy, cover, onClose}) {
   return <section className="advent-first-day" style={{'--advent-first-day-cover': 'url(' + JSON.stringify(cover) + ')'}}>
     <header>
       <p className="advent-date">{fill(copy.date, {day: day.day})}</p>
@@ -22,17 +22,17 @@ function FirstDayContent({day, copy, cover, onClose}) {
       <p>{copy.firstDayAudio}</p>
       <audio key={day.audio} controls preload="none" src={day.audio} aria-label={copy.firstDayAudio}/>
     </div>}
-    <p className="advent-first-day-quote">
+    {day.day === 1 && <p className="advent-first-day-quote">
       <span>Я не буду думать об этом сегодня.</span>
       <span>Я подумаю об этом завтра.</span>
-    </p>
+    </p>}
     {onClose && <button type="button" className="advent-button" onClick={onClose}>К окошкам</button>}
   </section>;
 }
 
 export function DayContent({day, copy, cover, onClose, onSave, saved}) {
   const [choice, setChoice] = useState('');
-  if (day.day === 1) return <FirstDayContent day={day} copy={copy} cover={cover} onClose={onClose}/>;
+  if (day.day === 1 || day.day === 2) return <AudioDayContent day={day} copy={copy} cover={cover} onClose={onClose}/>;
   return <>
     <p className="advent-date">{fill(copy.date, {day: day.day})}</p>
     <h2>{day.title}</h2>
@@ -148,7 +148,7 @@ export default function Calendar({settings}) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  const isFirstDayOpen = selection?.day === 1 && selection.status === 'available';
+  const isAudioDayOpen = (selection?.day === 1 || selection?.day === 2) && selection.status === 'available';
   const canSeeOffer = days.some(day => day.day === freeDays && day.status === 'available');
   const canPostcard = days.some(day => day.day === postcardDay && day.status === 'available');
   return <main className="advent-page">
@@ -180,7 +180,7 @@ export default function Calendar({settings}) {
       {loadError && <button className="advent-retry" onClick={() => refresh()}>{copy.openError}</button>}
       <p role="status">{notice}</p>
     </section>
-    <dialog ref={dialog} className={'advent-dialog' + (isFirstDayOpen ? ' advent-first-day-dialog' : '')} onClose={() => {setSelection(null); setNotice('');}}>
+    <dialog ref={dialog} className={'advent-dialog' + (isAudioDayOpen ? ' advent-first-day-dialog' : '')} onClose={() => {setSelection(null); setNotice('');}}>
       {selection && <>
         <button type="button" className="advent-close" onClick={() => dialog.current.close()}>{copy.close}</button>
         {selection.status === 'available' ? <>

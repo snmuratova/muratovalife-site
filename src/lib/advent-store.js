@@ -11,10 +11,13 @@ export async function readAdvent() {
     const saved = JSON.parse(await fs.readFile(filename(), 'utf8'));
     const settings = {...adventDefaults, ...saved, copy: {...adventDefaults.copy, ...saved.copy}};
     if (Array.isArray(saved.days)) {
-      const firstDay = adventDefaults.days[0];
+      const [firstDay, secondDay] = adventDefaults.days;
       settings.days = saved.days.map(day => {
         if (day.day === 1 && saved.firstDayEdition !== adventDefaults.firstDayEdition) {
           return {...day, title: firstDay.title, body: firstDay.body};
+        }
+        if (day.day === 2 && saved.secondDayEdition !== adventDefaults.secondDayEdition) {
+          return {...day, title: secondDay.title, body: secondDay.body, audio: day.audio || secondDay.audio};
         }
         // Update the old default placement while preserving custom window positions.
         if (settings.cover === adventDefaults.cover && day.day === 7 && day.x === 89 && day.y === 89.5) {
@@ -23,6 +26,7 @@ export async function readAdvent() {
         return day;
       });
     }
+    settings.secondDayEdition = adventDefaults.secondDayEdition;
     settings.firstDayEdition = adventDefaults.firstDayEdition;
     return settings;
   } catch (error) {
