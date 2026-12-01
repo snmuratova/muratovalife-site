@@ -9,7 +9,7 @@ const storageKey = () => baseStorageKey + previewQuery();
 const emptyPostcard = {items: {}, note: ''};
 
 function AudioDayContent({day, copy, cover, onClose}) {
-  return <section className="advent-first-day" style={{'--advent-first-day-cover': 'url(' + JSON.stringify(cover) + ')'}}>
+  return <section className="advent-first-day" data-advent-day={day.day} style={{'--advent-first-day-cover': 'url(' + JSON.stringify(cover) + ')'}}>
     <header>
       <p className="advent-date">{fill(copy.date, {day: day.day})}</p>
       <h2>{day.title}</h2>
@@ -26,6 +26,7 @@ function AudioDayContent({day, copy, cover, onClose}) {
       <span>Я не буду думать об этом сегодня.</span>
       <span>Я подумаю об этом завтра.</span>
     </p>}
+    {day.day === 2 && day.closingLine && <p className="advent-first-day-quote">{day.closingLine}</p>}
     {onClose && <button type="button" className="advent-button" onClick={onClose}>К окошкам</button>}
   </section>;
 }

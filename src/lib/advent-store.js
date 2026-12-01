@@ -16,8 +16,20 @@ export async function readAdvent() {
         if (day.day === 1 && saved.firstDayEdition !== adventDefaults.firstDayEdition) {
           return {...day, title: firstDay.title, body: firstDay.body};
         }
-        if (day.day === 2 && saved.secondDayEdition !== adventDefaults.secondDayEdition) {
-          return {...day, title: secondDay.title, body: secondDay.body, audio: day.audio || secondDay.audio};
+        if (day.day === 2) {
+          const updated = saved.secondDayEdition !== adventDefaults.secondDayEdition;
+          const body = updated ? secondDay.body : day.body;
+          const audio = (!day.audio && updated) || day.audio === '/images/advent-day-02.mp3'
+            ? secondDay.audio : day.audio;
+          return {
+            ...day,
+            title: updated ? secondDay.title : day.title,
+            body: day.closingLine === undefined
+              ? body.replace('\n\nВ сегодняшнем аудио поговорим о том, как стремление к совершенству мешает наслаждаться жизнью.', '')
+              : body,
+            audio,
+            closingLine: day.closingLine ?? secondDay.closingLine,
+          };
         }
         // Update the old default placement while preserving custom window positions.
         if (settings.cover === adventDefaults.cover && day.day === 7 && day.x === 89 && day.y === 89.5) {

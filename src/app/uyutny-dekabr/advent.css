@@ -299,3 +299,7 @@ html:has(#advent-windows:target) {
 }
 .advent-first-day-quote span { display: block; }
 .advent-first-day-dialog > [role='status']:empty { display: none; }
+
+.advent-first-day[data-advent-day='2'] > .advent-first-day-player + .advent-button {
+  margin-top: clamp(20px, 4vw, 26px);
+}

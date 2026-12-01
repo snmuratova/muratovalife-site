@@ -13,6 +13,7 @@ function validate(value) {
   if (!Object.keys(adventDefaults.copy).every(key => plainText(value.copy?.[key], 10000))) return false;
   return Array.isArray(value.days) && value.days.length === 24 && value.days.every((day, index) =>
     day?.day === index + 1 && ['title', 'body', 'imageAlt'].every(key => plainText(day[key], 16000)) &&
+    (day.closingLine === undefined || plainText(day.closingLine, 1000)) &&
     asset(day.image) && asset(day.audio) && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(day.opensAt) &&
     Number.isFinite(openingTime(day)) && [day.x, day.y].every(pos => Number.isFinite(pos) && pos >= 0 && pos <= 100) &&
     Array.isArray(day.options) && day.options.length <= 12 && day.options.every(option => plainText(option, 1000)));

@@ -13,7 +13,6 @@ const content = [
   ].join('\n\n')],
   ['Неидеальные праздники', [
     'Нарядить ёлку, придумать подарки, закончить дела и ещё успеть насладиться декабрём.',
-    'В сегодняшнем аудио поговорим о том, как стремление к совершенству мешает наслаждаться жизнью.',
     'Устройтесь поудобнее. Эти несколько минут для вас.',
   ].join('\n\n')],
   ['Закрыть ноутбук', 'Когда закончите работу, закройте ноутбук или рабочие вкладки. Дайте себе минуту и спросите себя, чего вам хочется от своего вечера. Можно начать с первых десяти минут для себя.'],
@@ -107,7 +106,7 @@ export const adventDefaults = {
   days: content.map(([title, body, image = '/images/advent-village.png', options = []], index) => {
     const day = index + 1;
     const [x, y] = positions[index];
-    return {day, title, body, image: image || '/images/advent-village.png', imageAlt: '', audio: day === 2 ? '/images/advent-day-02.mp3' : '', options, x, y,
+    return {day, title, body, ...(day === 2 ? {closingLine: 'Как стремление к совершенству мешает наслаждаться жизнью.'} : {}), image: image || '/images/advent-village.png', imageAlt: '', audio: day === 2 ? '/images/advent-day-02-clean.mp3' : '', options, x, y,
       opensAt: '2026-12-' + String(day).padStart(2, '0') + 'T00:00'};
   }),
 };
