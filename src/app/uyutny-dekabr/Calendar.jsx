@@ -1,5 +1,6 @@
 'use client';
 
+import Checkout from './Checkout';
 import {useEffect, useRef, useState} from 'react';
 
 const fill = (template, values) => template.replace(/\{(\w+)\}/g, (match, name) => values[name] ?? match);
@@ -231,9 +232,7 @@ export default function Calendar({settings}) {
       {price && <p><strong>{copy.priceLabel} </strong>{price}</p>}
       {preview?.purchased ? <p>{copy.paymentSuccess}</p> : <>
         {preview && <p>{copy.paymentPending}</p>}
-        <label>{copy.emailLabel}<input type="email" autoComplete="email" disabled/></label>
-        <button type="button" disabled>{preview ? copy.paymentRetry : copy.buy}</button>
-        <p>{copy.paymentUnavailable} {copy.checkoutHint}</p>
+        <Checkout/>
       </>}
     </section>}
     <img className="advent-footer-art" src="/images/advent-footer.webp" alt="" width={720} height={360} loading="lazy"/>
