@@ -303,3 +303,13 @@ html:has(#advent-windows:target) {
 .advent-first-day[data-advent-day='2'] > .advent-first-day-player + .advent-button {
   margin-top: clamp(20px, 4vw, 26px);
 }
+
+.advent-winter-checklist {
+  margin: 20px 0;
+  padding: clamp(14px, 4vw, 22px);
+  border: 1px solid #e8dfd3;
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+.advent-winter-checklist h3 { margin: 0 0 12px; font: 400 var(--type-h3) / 1.2 var(--font-heading); }
+.advent-winter-checklist img { display: block; width: 100%; height: auto; margin: 0 0 14px; }

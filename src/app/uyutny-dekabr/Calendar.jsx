@@ -7,6 +7,7 @@ const baseStorageKey = 'muratovalife:advent:2026';
 const previewQuery = () => new URLSearchParams(window.location.search).has('preview') ? '&preview=1' : '';
 const storageKey = () => baseStorageKey + previewQuery();
 const emptyPostcard = {items: {}, note: ''};
+const winterChecklist = '/images/advent-day-03-checklist.png';
 
 function AudioDayContent({day, copy, cover, onClose}) {
   return <section className="advent-first-day" data-advent-day={day.day} style={{'--advent-first-day-cover': 'url(' + JSON.stringify(cover) + ')'}}>
@@ -27,13 +28,20 @@ function AudioDayContent({day, copy, cover, onClose}) {
       <span>Я подумаю об этом завтра.</span>
     </p>}
     {day.day === 2 && day.closingLine && <p className="advent-first-day-quote">{day.closingLine}</p>}
+    {day.day === 3 && <section className="advent-winter-checklist">
+      <h3>Мои зимние привычки</h3>
+      <a href={winterChecklist} target="_blank" rel="noopener noreferrer" aria-label="Открыть чек-лист в полном размере">
+        <img src={winterChecklist} alt="Чек-лист зимних привычек с местом для заметок" loading="lazy"/>
+      </a>
+      <a className="advent-button" href={winterChecklist} download>Скачать чек-лист</a>
+    </section>}
     {onClose && <button type="button" className="advent-button" onClick={onClose}>К окошкам</button>}
   </section>;
 }
 
 export function DayContent({day, copy, cover, onClose, onSave, saved}) {
   const [choice, setChoice] = useState('');
-  if (day.day === 1 || day.day === 2) return <AudioDayContent day={day} copy={copy} cover={cover} onClose={onClose}/>;
+  if (day.day <= 3) return <AudioDayContent day={day} copy={copy} cover={cover} onClose={onClose}/>;
   return <>
     <p className="advent-date">{fill(copy.date, {day: day.day})}</p>
     <h2>{day.title}</h2>
@@ -149,7 +157,7 @@ export default function Calendar({settings}) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  const isAudioDayOpen = (selection?.day === 1 || selection?.day === 2) && selection.status === 'available';
+  const isAudioDayOpen = selection?.status === 'available' && selection.day <= 3;
   const canSeeOffer = days.some(day => day.day === freeDays && day.status === 'available');
   const canPostcard = days.some(day => day.day === postcardDay && day.status === 'available');
   return <main className="advent-page">
