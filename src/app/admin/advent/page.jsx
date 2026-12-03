@@ -181,7 +181,7 @@ export default function AdventAdmin() {
         <label>Дата и время по Москве<input type="datetime-local" value={day.opensAt} onChange={event => updateDay(day.day, {opensAt:event.target.value})}/></label>
         {Object.entries({title:'Название', body:'Полный текст', image:'Адрес иллюстрации', imageAlt:'Описание иллюстрации', audio:'Адрес аудио'}).map(([key,label]) =>
           <label key={key}>{label}<textarea rows={key === 'body' ? 5 : 1} value={day[key]} onChange={event => updateDay(day.day, {[key]:event.target.value})}/></label>)}
-        {day.day === 2 && <label>Фраза под плеером
+        {(day.day === 2 || day.day === 4) && <label>Фраза под плеером
           <textarea rows={2} maxLength={1000} value={day.closingLine ?? ''} onChange={event => updateDay(day.day, {closingLine: event.target.value})}/>
         </label>}
         <label>Загрузить иллюстрацию<input type="file" accept="image/png,image/jpeg" disabled={busy} onChange={event => upload(event.target.files[0], url => updateDay(day.day, {image:url}))}/></label>

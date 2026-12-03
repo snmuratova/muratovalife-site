@@ -11,7 +11,7 @@ export async function readAdvent() {
     const saved = JSON.parse(await fs.readFile(filename(), 'utf8'));
     const settings = {...adventDefaults, ...saved, copy: {...adventDefaults.copy, ...saved.copy}};
     if (Array.isArray(saved.days)) {
-      const [firstDay, secondDay, thirdDay] = adventDefaults.days;
+      const [firstDay, secondDay, thirdDay, fourthDay] = adventDefaults.days;
       settings.days = saved.days.map(day => {
         if (day.day === 1 && saved.firstDayEdition !== adventDefaults.firstDayEdition) {
           return {...day, title: firstDay.title, body: firstDay.body};
@@ -34,6 +34,10 @@ export async function readAdvent() {
         if (day.day === 3 && saved.thirdDayEdition !== adventDefaults.thirdDayEdition) {
           return {...day, title: thirdDay.title, body: thirdDay.body, audio: thirdDay.audio};
         }
+        if (day.day === 4 && saved.fourthDayEdition !== adventDefaults.fourthDayEdition) {
+          return {...day, title: fourthDay.title, body: fourthDay.body,
+            options: fourthDay.options, closingLine: fourthDay.closingLine};
+        }
         // Update the old default placement while preserving custom window positions.
         if (settings.cover === adventDefaults.cover && day.day === 7 && day.x === 89 && day.y === 89.5) {
           return {...day, x: adventDefaults.days[6].x};
@@ -41,6 +45,7 @@ export async function readAdvent() {
         return day;
       });
     }
+    settings.fourthDayEdition = adventDefaults.fourthDayEdition;
     settings.thirdDayEdition = adventDefaults.thirdDayEdition;
     settings.secondDayEdition = adventDefaults.secondDayEdition;
     settings.firstDayEdition = adventDefaults.firstDayEdition;

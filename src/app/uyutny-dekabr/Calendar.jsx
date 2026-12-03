@@ -30,7 +30,7 @@ function AudioDayContent({day, copy, cover, onClose}) {
       <span>Я не буду думать об этом сегодня.</span>
       <span>Я подумаю об этом завтра.</span>
     </p>}
-    {day.day === 2 && day.closingLine && <p className="advent-first-day-quote">{day.closingLine}</p>}
+    {day.closingLine && <p className="advent-first-day-quote">{day.closingLine}</p>}
     {day.day === 3 && <section className="advent-winter-checklist">
       <h3>Мои зимние привычки</h3>
       <a href={winterChecklist} target="_blank" rel="noopener noreferrer" aria-label="Открыть чек-лист в полном размере">
@@ -44,7 +44,7 @@ function AudioDayContent({day, copy, cover, onClose}) {
 
 export function DayContent({day, copy, cover, onClose, onSave, saved}) {
   const [choice, setChoice] = useState('');
-  if (day.day <= 3) return <AudioDayContent day={day} copy={copy} cover={cover} onClose={onClose}/>;
+  if (day.day <= 4) return <AudioDayContent day={day} copy={copy} cover={cover} onClose={onClose}/>;
   return <>
     <p className="advent-date">{fill(copy.date, {day: day.day})}</p>
     <h2>{day.title}</h2>
@@ -162,7 +162,7 @@ export default function Calendar({settings}) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  const isAudioDayOpen = selection?.status === 'available' && selection.day <= 3;
+  const isAudioDayOpen = selection?.status === 'available' && selection.day <= 4;
   const canSeeOffer = days.some(day => day.day === freeDays && day.status === 'available');
   const canPostcard = days.some(day => day.day === postcardDay && day.status === 'available');
   return <main className="advent-page">
