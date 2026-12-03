@@ -1,6 +1,8 @@
 'use client';
 
 import Checkout from './Checkout';
+import Promo from './Promo';
+import {metric,visit,opened} from './metrics';
 import {useEffect, useRef, useState} from 'react';
 
 const fill = (template, values) => template.replace(/\{(\w+)\}/g, (match, name) => values[name] ?? match);
@@ -22,7 +24,7 @@ function AudioDayContent({day, copy, cover, onClose}) {
     </div>
     {day.audio && <div className="advent-first-day-player">
       <p>{copy.firstDayAudio}</p>
-      <audio key={day.audio} controls preload="none" src={day.audio} aria-label={copy.firstDayAudio}/>
+      <audio key={day.audio} controls onPlay={()=>metric('play',day.day)} onEnded={()=>metric('end',day.day)} preload="none" src={day.audio} aria-label={copy.firstDayAudio}/>
     </div>}
     {day.day === 1 && <p className="advent-first-day-quote">
       <span>Я не буду думать об этом сегодня.</span>
@@ -34,7 +36,7 @@ function AudioDayContent({day, copy, cover, onClose}) {
       <a href={winterChecklist} target="_blank" rel="noopener noreferrer" aria-label="Открыть чек-лист в полном размере">
         <img src={winterChecklist} alt="Чек-лист зимних привычек с местом для заметок" loading="lazy"/>
       </a>
-      <a className="advent-button" href={winterChecklist} download>Скачать чек-лист</a>
+      <a className="advent-button" href={winterChecklist} onClick={()=>metric('download',day.day)} download>Скачать чек-лист</a>
     </section>}
     {onClose && <button type="button" className="advent-button" onClick={onClose}>К окошкам</button>}
   </section>;
@@ -48,7 +50,7 @@ export function DayContent({day, copy, cover, onClose, onSave, saved}) {
     <h2>{day.title}</h2>
     {day.image && <img className="advent-day-image" src={day.image} alt={day.imageAlt}/>}
     <p className="advent-body">{day.body}</p>
-    {day.audio && <audio controls preload="none" src={day.audio}/>}
+    {day.audio && <audio controls onPlay={()=>metric('play',day.day)} onEnded={()=>metric('end',day.day)} preload="none" src={day.audio}/>}
     {day.options.length > 0 && <fieldset>
       <legend>{copy.choose}</legend>
       {day.options.map((option, i) => <label key={i}>
@@ -85,6 +87,7 @@ export default function Calendar({settings}) {
   }
 
   useEffect(() => {
+    visit();
     const controller = new AbortController();
     refresh(controller.signal);
     const timer = setInterval(() => refresh(controller.signal), 30000);
@@ -114,6 +117,7 @@ export default function Calendar({settings}) {
       const result = await response.json();
       if (request !== sequence.current) return;
       const status = response.ok ? 'available' : result.status;
+      if(response.ok) opened(day.day);
       if (!status) throw Error();
       setSelection({...day, ...result.day, status});
       if (!dialog.current.open) {
@@ -184,7 +188,7 @@ export default function Calendar({settings}) {
         </div>
       </div>
       <div className="advent-entry">
-        <a className="advent-button" href="#advent-day-1">{copy.calendarStart}</a>
+        <a className="advent-button" style={{marginTop:40,background:'#DDE5DC',color:'#394c40'}} onClick={()=>metric('free')} href="#advent-day-1">{copy.calendarStart}</a>
         <p className="advent-note">{copy.freeNote}</p>
       </div>
       {loadError && <button className="advent-retry" onClick={() => refresh()}>{copy.openError}</button>}
@@ -233,6 +237,7 @@ export default function Calendar({settings}) {
       {preview?.purchased ? <p>{copy.paymentSuccess}</p> : <>
         {preview && <p>{copy.paymentPending}</p>}
         <Checkout/>
+        <Promo/>
       </>}
     </section>}
     <img className="advent-footer-art" src="/images/advent-footer.webp" alt="" width={720} height={360} loading="lazy"/>

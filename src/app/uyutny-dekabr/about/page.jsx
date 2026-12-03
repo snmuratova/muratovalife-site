@@ -1,4 +1,6 @@
 import Checkout from '../Checkout';
+import Promo from '../Promo';
+import AboutMetrics from '../AboutMetrics';
 import {notFound} from 'next/navigation';
 import {readAdvent} from '../../../lib/advent-store';
 import '../advent.css';
@@ -11,6 +13,7 @@ export default async function AdventAbout() {
   if (!visible) notFound();
 
   return <main className="advent-page advent-about">
+    <AboutMetrics/>
     <div className="advent-about-opening">
       <header className="advent-intro advent-cover">
         <div className="advent-subtitle advent-about-cover">
@@ -57,7 +60,8 @@ export default async function AdventAbout() {
       </section>
       <section id="advent-checkout" className="advent-about-invitation">
         <Checkout/>
-        <a className="advent-button" href="/uyutny-dekabr#advent-windows">{copy.start}</a>
+        <a className="advent-button" id="advent-free-start" style={{marginTop:40,background:'#DDE5DC',color:'#394c40'}} href="/uyutny-dekabr#advent-windows">{copy.start}</a>
+        <Promo/>
       </section>
       <img className="advent-footer-art" src="/images/advent-footer.webp" alt="" width={720} height={360} loading="lazy"/>
     </div>

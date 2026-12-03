@@ -1,2 +1,2 @@
 export const metadata = {title:'Администрирование | MuratovaLife', robots:{index:false, follow:false}};
-export default function AdminLayout({children}) {return children;}
+export default function AdminLayout({children}) {return <><nav aria-label="Администрирование" style={{display:'flex',flexWrap:'wrap',gap:16,padding:'20px 5%',background:'#edf1eb',color:'#394c40'}}><a href="/admin/overview">Обзор и статистика</a><a href="/admin">Сайт</a><a href="/admin/advent">Адвент</a><a href="/admin/buyers">Покупатели</a><a href="/admin/overview#promocodes">Промокоды</a></nav>{children}</>;}
